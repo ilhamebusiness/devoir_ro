@@ -32,8 +32,8 @@ b3 = st.sidebar.number_input("Limite (b3)", value=60)
 # --- PARTIE 1 : RESOLUTION AVEC PULP ---
 prob = pulp.LpProblem("Probleme", pulp.LpMaximize)
 
-x1 = pulp.LpVariable("x1", lowBound=0)
-x2 = pulp.LpVariable("x2", lowBound=0)
+x1 = prob.add_variable("x1", lowBound=0)
+x2 = prob.add_variable("x2", lowBound=0)
 
 # Objectif
 prob += c1_obj * x1 + c2_obj * x2, "Z"
