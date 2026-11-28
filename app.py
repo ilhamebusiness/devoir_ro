@@ -52,7 +52,7 @@ col1, col2 = st.columns(2)
 with col1:
     st.header("Résultats Optimaux (PuLP)")
 
-    if prob.status==1:
+    if prob.sol_status==1:
         st.success("Solution optimale trouvée !")
         st.metric(label="Valeur maximale de Z", value=f"{pulp.value(prob.objective):.2f}")
         st.metric(label="Quantité optimale x1", value=f"{x1.varValue:.2f}")
@@ -97,7 +97,7 @@ with col2:
     ax.grid(True)
 
     # Ajouter le point optimal
-    if prob.status==1 and x1.varValue is not None:
+    if prob.sol_status==1 and x1.varValue is not None:
         ax.plot(
             x1.varValue,
             x2.varValue,
