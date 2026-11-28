@@ -52,7 +52,7 @@ col1, col2 = st.columns(2)
 with col1:
     st.header("Résultats Optimaux (PuLP)")
 
-    if prob.status==1 :
+    if prob.status==1:
         st.success("Solution optimale trouvée !")
         st.metric(label="Valeur maximale de Z", value=f"{pulp.value(prob.objective):.2f}")
         st.metric(label="Quantité optimale x1", value=f"{x1.varValue:.2f}")
