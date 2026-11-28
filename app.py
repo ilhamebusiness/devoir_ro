@@ -97,7 +97,7 @@ with col2:
     ax.grid(True)
 
     # Ajouter le point optimal
-    if pulp.LpStatus[prob.status] == 'Optimal' and x1.varValue is not None:
+    if prob.status==1 and x1.varValue is not None:
         ax.plot(
             x1.varValue,
             x2.varValue,
